@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "AIOLOS — Personal Operating System",
+  "name": "AIOLOS \u2014 Personal Operating System",
   "short_name": "AIOLOS",
-  "description": "A lightweight personal dashboard.",
+  "description": "A lightweight personal dashboard that stores data on this device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

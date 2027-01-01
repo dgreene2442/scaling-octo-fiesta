@@ -1,25 +1,21 @@
 # AIOLOS PWA
 
-AIOLOS is a single-user, local-first personal dashboard. The application stores its data in browser LocalStorage.
+AIOLOS is a single-user, local-first personal dashboard. Its application data is stored in browser LocalStorage.
+
+## Deploying updates with GitHub Pages
+
+Upload the contents of this folder to the root of the GitHub repository and commit to the branch configured in GitHub Pages (typically `main`).
+
+The icon files are intentionally at the repository root:
+- `icon-192.png`
+- `icon-512.png`
 
 ## iPhone installation
 
-A PWA must be opened from a secure HTTPS website to install reliably and use service-worker offline caching. A `file://` HTML file cannot register a service worker.
+Open the GitHub Pages HTTPS address in Safari, then use Share → Add to Home Screen. Choose “Open as Web App” if Safari offers that option.
 
-1. Put the contents of this folder on a static HTTPS host (for example, a private GitHub Pages repository or another static file host).
-2. Open the resulting HTTPS address in Safari on the iPhone.
-3. Tap Share → Add to Home Screen → Add.
-4. Open AIOLOS from the Home Screen. After the first successful load, the app shell is cached for offline launches.
+The service worker caches the app shell after the first successful load for offline launches. Hosting serves only static files; there is no application backend, account, or cloud database.
 
-No server-side application, database, login, or API is used. Hosting only serves the static files. Your dashboard data remains in Safari's local browser storage on that device.
+## Data
 
-## Files
-
-- `index.html` — application, styles, and JavaScript
-- `manifest.webmanifest` — install metadata
-- `sw.js` — offline app-shell cache
-- `icons/` — Home Screen icons
-
-## Important
-
-Do not clear Safari website data if you want to preserve the dashboard's LocalStorage. Use AIOLOS Settings → Export backup periodically.
+Dashboard data remains in the browser's local storage on the device. Do not clear website data if you want to preserve it. Use AIOLOS Settings → Export backup periodically.

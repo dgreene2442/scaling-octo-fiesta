@@ -8,18 +8,119 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="AIOLOS">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>AIOLOS — Personal OS</title>
 <style>
-:root{--bg:#f3f5f7;--panel:#fff;--panel2:#e9edf1;--ink:#17202a;--muted:#697582;--line:#dce2e8;--accent:#526b82;--accent-soft:#e4ebf1;--good:#36745d;--radius:14px}
-[data-theme="dark"]{--bg:#101419;--panel:#181f26;--panel2:#222b34;--ink:#edf2f6;--muted:#9ba8b4;--line:#2c3741;--accent:#9bb4ca;--accent-soft:#263746;--good:#7bc3a2}
-[data-palette="slate"]{--accent:#526b82;--accent-soft:#e4ebf1}
-[data-palette="forest"]{--accent:#547565;--accent-soft:#e4eee8}
-[data-palette="oxide"]{--accent:#9a6656;--accent-soft:#f1e7e2}
-[data-theme="dark"][data-palette="forest"]{--accent:#91b9a2;--accent-soft:#263b31}
-[data-theme="dark"][data-palette="oxide"]{--accent:#d29a86;--accent-soft:#3b2c28}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:24px 26px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}.brand{font-size:21px;font-weight:800;letter-spacing:.14em}.brand small{display:block;font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:600;margin-top:1px}.tools{display:flex;gap:8px}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 12px}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.btn.danger{color:#b64d4d}.tabs{display:flex;gap:5px;overflow:auto;padding:5px 0 13px;border-bottom:1px solid var(--line);scrollbar-width:thin}.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:9px}.tab.active{background:var(--accent-soft);color:var(--ink);font-weight:650}.pagehead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:27px 0 18px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:700}.pagehead h1{font-size:29px;letter-spacing:-.045em;margin:4px 0 0}.date{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.panel h2{font-size:14px;margin:0 0 12px;letter-spacing:-.01em}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.muted{color:var(--muted)}.small{font-size:12px}.mission{font-size:19px;font-weight:650;line-height:1.35;min-height:26px}.editable{width:100%;border:0;background:transparent;color:var(--ink);outline:none;resize:vertical}.editable:focus{box-shadow:0 1px var(--accent)}input,textarea,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 10px;min-width:0}textarea{width:100%;min-height:76px;resize:vertical}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.stack{display:grid;gap:9px}.item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}.item .grow{flex:1;min-width:0}.item.done .grow{text-decoration:line-through;color:var(--muted)}.mini{border:0;background:transparent;color:var(--muted);padding:4px 6px}.mini:hover{color:var(--ink)}.progress{height:7px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:8px 0}.progress span{display:block;height:100%;background:var(--accent);border-radius:20px}.stat{font-size:25px;font-weight:750;letter-spacing:-.04em}.statlabel{font-size:12px;color:var(--muted)}.fieldrow{display:flex;gap:8px;margin-top:10px}.fieldrow input{flex:1}.empty{color:var(--muted);font-size:13px;padding:5px 0}.goal{padding:12px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal-title{font-weight:650}.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}.goal-actions{display:flex;gap:5px}.scheduleline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.scheduleline:last-child{border:0}.quote{font-size:15px;font-weight:550;line-height:1.5}.quote-ref{font-size:12px;color:var(--muted);margin-top:8px}.section-note{max-width:650px;color:var(--muted);margin-top:4px}.hidden{display:none!important}.settings{display:flex;flex-wrap:wrap;gap:9px}.settings label{font-size:12px;color:var(--muted);display:grid;gap:4px}.foot{margin-top:22px;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:700px){.shell{padding:17px 14px 40px}.top{margin-bottom:12px}.pagehead{margin-top:21px}.pagehead h1{font-size:25px}.grid{gap:10px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.panel{padding:15px}.tools .labelbtn{display:none}}
+:root{
+  --bg:#f2f3f4;--panel:#ffffff;--panel2:#e8ebee;--ink:#171b20;--muted:#69727c;
+  --line:#d9dee3;--accent:#526b82;--accent-soft:#e5ebf0;--accent-strong:#344b60;
+  --good:#39735b;--radius:17px;--shadow:0 7px 24px rgba(20,28,36,.045);
+}
+[data-theme="dark"]{
+  --bg:#101419;--panel:#171d24;--panel2:#222a33;--ink:#edf1f5;--muted:#9aa5b0;
+  --line:#2c3540;--accent:#9bb4ca;--accent-soft:#263746;--accent-strong:#c4d5e3;
+  --good:#83c4a4;--shadow:0 8px 26px rgba(0,0,0,.13);
+}
+/* 18 global accent palettes. Each palette adapts to the selected display mode. */
+[data-palette="nocturne"]{--accent:#718ba5;--accent-soft:#e5ebf1;--accent-strong:#3e566d}
+[data-theme="dark"][data-palette="nocturne"]{--accent:#a7bbd0;--accent-soft:#273746;--accent-strong:#d2deea}
+[data-palette="obsidian"]{--accent:#62676d;--accent-soft:#e8e9ea;--accent-strong:#34383d}
+[data-theme="dark"][data-palette="obsidian"]{--accent:#b7bdc4;--accent-soft:#30343a;--accent-strong:#e0e4e8}
+[data-palette="midnight-blue"]{--accent:#4777ad;--accent-soft:#e3ebf5;--accent-strong:#244d7a}
+[data-theme="dark"][data-palette="midnight-blue"]{--accent:#83addb;--accent-soft:#20364d;--accent-strong:#b4d0ed}
+[data-palette="arctic"]{--accent:#668ba4;--accent-soft:#e4edf2;--accent-strong:#3e647d}
+[data-theme="dark"][data-palette="arctic"]{--accent:#9bc2d8;--accent-soft:#253d4a;--accent-strong:#c7e0ed}
+[data-palette="graphite"]{--accent:#687582;--accent-soft:#e7eaed;--accent-strong:#46515d}
+[data-theme="dark"][data-palette="graphite"]{--accent:#aebbc7;--accent-soft:#303943;--accent-strong:#d3dce4}
+[data-palette="monochrome"]{--accent:#33383e;--accent-soft:#e9eaeb;--accent-strong:#171a1d}
+[data-theme="dark"][data-palette="monochrome"]{--accent:#d0d4d8;--accent-soft:#34383d;--accent-strong:#f1f2f3}
+[data-palette="forest"]{--accent:#547b62;--accent-soft:#e5eee8;--accent-strong:#345743}
+[data-theme="dark"][data-palette="forest"]{--accent:#9bc7aa;--accent-soft:#263d30;--accent-strong:#c5e0cc}
+[data-palette="sage"]{--accent:#7d9680;--accent-soft:#e9eee8;--accent-strong:#506953}
+[data-theme="dark"][data-palette="sage"]{--accent:#b0c8b2;--accent-soft:#303d32;--accent-strong:#d3e2d4}
+[data-palette="olive"]{--accent:#858653;--accent-soft:#eeeedf;--accent-strong:#5d6038}
+[data-theme="dark"][data-palette="olive"]{--accent:#c3c58b;--accent-soft:#3a3b29;--accent-strong:#e0e1b4}
+[data-palette="earth"]{--accent:#92745b;--accent-soft:#eee8e1;--accent-strong:#654e3b}
+[data-theme="dark"][data-palette="earth"]{--accent:#c5a98b;--accent-soft:#3c3026;--accent-strong:#dfc7ad}
+[data-palette="sandstone"]{--accent:#a88968;--accent-soft:#f0e9df;--accent-strong:#73583d}
+[data-theme="dark"][data-palette="sandstone"]{--accent:#d0b18c;--accent-soft:#403426;--accent-strong:#e7d0b1}
+[data-palette="terracotta"]{--accent:#a76853;--accent-soft:#f2e7e2;--accent-strong:#784837}
+[data-theme="dark"][data-palette="terracotta"]{--accent:#d49b85;--accent-soft:#432e28;--accent-strong:#e7bdad}
+[data-palette="burgundy"]{--accent:#8a5267;--accent-soft:#f0e5e9;--accent-strong:#613447}
+[data-theme="dark"][data-palette="burgundy"]{--accent:#ce9caf;--accent-soft:#402b35;--accent-strong:#e6bdcb}
+[data-palette="plum"]{--accent:#79628e;--accent-soft:#ece7f1;--accent-strong:#57436b}
+[data-theme="dark"][data-palette="plum"]{--accent:#bba7d0;--accent-soft:#382d43;--accent-strong:#d9c8e7}
+[data-palette="lavender"]{--accent:#9586b4;--accent-soft:#eeeaf4;--accent-strong:#665783}
+[data-theme="dark"][data-palette="lavender"]{--accent:#c0b2df;--accent-soft:#372f48;--accent-strong:#ded4f0}
+[data-palette="steel-blue"]{--accent:#5e819a;--accent-soft:#e5edf2;--accent-strong:#3d6078}
+[data-theme="dark"][data-palette="steel-blue"]{--accent:#9abbd0;--accent-soft:#273b49;--accent-strong:#c4dce8}
+[data-palette="cobalt"]{--accent:#3e68b0;--accent-soft:#e5ebf7;--accent-strong:#244b8b}
+[data-theme="dark"][data-palette="cobalt"]{--accent:#8eaff0;--accent-soft:#263653;--accent-strong:#bdd0fb}
+[data-palette="copper"]{--accent:#a47752;--accent-soft:#f0e9e1;--accent-strong:#765335}
+[data-theme="dark"][data-palette="copper"]{--accent:#d1a77e;--accent-soft:#403225;--accent-strong:#e6c7a5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;transition:background .2s,color .2s}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:25px 27px 64px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:17px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;font-weight:820;letter-spacing:.13em;line-height:1.15}
+.brand small{display:block;font-size:9px;letter-spacing:.2em;color:var(--muted);font-weight:650;margin-top:5px}
+.tools{display:flex;gap:8px}
+.iconbtn,.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;padding:9px 13px;transition:background .18s,border-color .18s,transform .18s}
+.iconbtn:active,.btn:active{transform:scale(.98)}
+.iconbtn:hover,.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent-strong);color:#fff;border-color:var(--accent-strong)}
+[data-theme="dark"] .btn.primary{color:#111820}
+.btn.danger{color:#b64d4d}
+.tabs{display:flex;gap:5px;overflow:auto;padding:4px 0 13px;border-bottom:1px solid var(--line);scrollbar-width:thin}
+.tab{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:9px 13px;border-radius:8px;font-size:13px;letter-spacing:.005em}
+.tab.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:700}
+.pagehead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:31px 0 19px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.19em;color:var(--accent);font-weight:800}
+.pagehead h1{font-size:clamp(27px,4vw,37px);letter-spacing:-.055em;line-height:1.1;margin:6px 0 0;font-weight:760}
+.date{color:var(--muted);font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0;box-shadow:var(--shadow)}
+.panel h2{font-size:12px;margin:0 0 13px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:760}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.muted{color:var(--muted)}.small{font-size:12px}
+.mission{font-size:19px;font-weight:650;line-height:1.35;min-height:26px}
+.editable{width:100%;border:0;background:transparent;color:var(--ink);outline:none;resize:vertical;font-size:17px;line-height:1.5}
+.editable:focus{box-shadow:0 1px var(--accent)}
+input,textarea,select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 11px;min-width:0}
+input:focus,textarea:focus,select:focus{outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:1px}
+textarea{width:100%;min-height:76px;resize:vertical}
+.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.stack{display:grid;gap:9px}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}.item input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+.item .grow{flex:1;min-width:0}.item.done .grow{text-decoration:line-through;color:var(--muted)}
+.mini{border:0;background:transparent;color:var(--muted);padding:4px 6px}.mini:hover{color:var(--ink)}
+.progress{height:6px;background:var(--panel2);border-radius:20px;overflow:hidden;margin:9px 0}
+.progress span{display:block;height:100%;background:var(--accent);border-radius:20px}
+.stat{font-size:27px;font-weight:760;letter-spacing:-.05em}.statlabel{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.fieldrow{display:flex;gap:8px;margin-top:11px}.fieldrow input{flex:1}
+.empty{color:var(--muted);font-size:13px;padding:5px 0}
+.goal{padding:13px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}
+.goal-title{font-weight:680}.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}.goal-actions{display:flex;gap:5px}
+.scheduleline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.scheduleline:last-child{border:0}
+.quote{font-size:16px;font-weight:560;line-height:1.55}.quote-ref{font-size:11px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+.section-note{max-width:650px;color:var(--muted);margin-top:5px;font-size:13px}
+.hidden{display:none!important}.settings{display:flex;flex-wrap:wrap;gap:12px}.settings label{font-size:12px;color:var(--muted);display:grid;gap:5px}
+.palette-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}
+.palette-option{display:flex;align-items:center;gap:8px;text-align:left;padding:9px;border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--ink);min-width:0}
+.palette-option[aria-pressed="true"]{border:2px solid var(--accent);padding:8px}
+.swatches{display:flex;gap:3px;flex-shrink:0}.swatches i{display:block;width:13px;height:25px;border-radius:4px}
+.palette-name{font-size:11px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot{margin-top:25px;color:var(--muted);font-size:10px;text-align:center;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){
+ .shell{padding:16px 14px 42px}.top{margin-bottom:10px;padding-bottom:12px}
+ .pagehead{margin-top:24px}.pagehead h1{font-size:29px}.date{font-size:11px}
+ .grid{gap:10px}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}
+ .panel{padding:16px;border-radius:15px}.tools .labelbtn{display:none}
+ .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fieldrow{flex-wrap:wrap}.fieldrow input{min-width:0}
+}
 </style>
 </head>
 <body>
@@ -34,9 +135,11 @@
 const sections=['Home','Personal Development','Faith','Career & Professional','Fitness & Nutrition','Finances','Mental Well-being','Marriage & Family','Home Organization','Hobbies'];
 const today=()=>new Date().toISOString().slice(0,10);
 const dateLabel=()=>new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-const seed=()=>({theme:'light',palette:'slate',mission:'Choose the next right action.',priorities:['','',''],habits:[{id:1,name:'Read',done:false},{id:2,name:'Move',done:false},{id:3,name:'Plan the day',done:false}],goals:{},deadlines:[],schedule:[{day:'Monday',time:'Work schedule',detail:'Add your hours'},{day:'Tuesday',time:'Work schedule',detail:'Add your hours'}],journal:[],checklists:{},fitness:{workout:'',protein:'',note:''},finance:{focus:'',savings:'',debt:''},verse:{text:'“Commit your work to the Lord, and your plans will be established.”',ref:'Proverbs 16:3'},prompt:'What is one thing I can do today that aligns with the person I want to become?',lastDate:today()});
+const seed=()=>({theme:'dark',palette:'nocturne',mission:'Choose the next right action.',priorities:['','',''],habits:[{id:1,name:'Read',done:false},{id:2,name:'Move',done:false},{id:3,name:'Plan the day',done:false}],goals:{},deadlines:[],schedule:[{day:'Monday',time:'Work schedule',detail:'Add your hours'},{day:'Tuesday',time:'Work schedule',detail:'Add your hours'}],journal:[],checklists:{},fitness:{workout:'',protein:'',note:''},finance:{focus:'',savings:'',debt:''},verse:{text:'“Commit your work to the Lord, and your plans will be established.”',ref:'Proverbs 16:3'},prompt:'What is one thing I can do today that aligns with the person I want to become?',lastDate:today()});
 let data;try{data={...seed(),...JSON.parse(localStorage.getItem('aiolos-data')||'{}')}}catch(e){data=seed()}
 let page='Home',settingsOpen=false;
+if(data.palette==='slate'){data.palette='nocturne';if(data.theme==='light')data.theme='dark';}
+if(!data.palette) data.palette='nocturne';
 const save=()=>localStorage.setItem('aiolos-data',JSON.stringify(data));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now()+Math.floor(Math.random()*1000);
@@ -60,10 +163,24 @@ function checklistMarkup(s){let list=data.checklists[s]||[];return `${list.map(x
 function deadlines(){return `<div class="pagehead"><div><div class="eyebrow">Planning</div><h1>Deadlines</h1></div></div><div class="grid">${panel('Upcoming and past',`${(data.deadlines||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>`<div class="item"><span class="grow"><strong>${esc(d.title)}</strong><span class="muted small"> · ${esc(d.date)}</span></span><button class="mini" data-del-deadline="${d.id}">Delete</button></div>`).join('')||'<div class="empty">No deadlines added.</div>'}<div class="fieldrow"><input id="deadlineTitle" placeholder="Deadline"><input id="deadlineDate" type="date"><button class="btn primary" id="addDeadline">Add</button></div>`,'span-8')}</div>`}
 function schedule(){return `<div class="pagehead"><div><div class="eyebrow">Planning</div><h1>Work schedule</h1></div></div><div class="grid">${panel('Weekly schedule',`${(data.schedule||[]).map(s=>`<div class="item"><span class="grow"><strong>${esc(s.day)}</strong> · ${esc(s.time)} · ${esc(s.detail)}</span><button class="mini" data-edit-schedule="${esc(s.day)}">Edit</button><button class="mini" data-del-schedule="${esc(s.day)}">×</button></div>`).join('')}<div class="fieldrow"><select id="schedDay">${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(x=>`<option>${x}</option>`).join('')}</select><input id="schedTime" placeholder="Hours / shift"><input id="schedDetail" placeholder="Location or notes"><button class="btn" id="addSchedule">Add</button></div>`,'span-12')}</div>`}
 function journal(){return `<div class="pagehead"><div><div class="eyebrow">Reflection</div><h1>Journal</h1></div></div><div class="grid">${panel('New entry',`<input id="journalTitle" placeholder="Entry title" style="width:100%;margin-bottom:9px"><textarea id="journalBody" placeholder="Write freely..."></textarea><button class="btn primary" id="saveJournal" style="margin-top:9px">Save entry</button>`,'span-6')}${panel('Previous entries',`${(data.journal||[]).map(j=>`<div class="goal"><strong>${esc(j.title||'Untitled')}</strong><div class="small muted">${esc(j.date)}</div><p>${esc(j.body)}</p><button class="mini" data-del-journal="${j.id}">Delete</button></div>`).join('')||'<div class="empty">Your entries will appear here.</div>'}`,'span-6')}</div>`}
-function settings(){return `<div class="pagehead"><div><div class="eyebrow">Preferences</div><h1>Settings</h1></div></div><div class="grid">${panel('Appearance',`<div class="settings"><label>Color theme<select id="palette"><option value="slate">Slate</option><option value="forest">Forest</option><option value="oxide">Oxide</option></select></label><label>Display mode<select id="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label></div>`,'span-6')}${panel('Daily verse and journal prompt',`<label class="small muted">Verse<textarea id="verseText">${esc(data.verse.text)}</textarea></label><label class="small muted">Reference<input id="verseRef" value="${esc(data.verse.ref)}" style="width:100%"></label><label class="small muted">Journal prompt<input id="journalPrompt" value="${esc(data.prompt)}" style="width:100%"></label><button class="btn" id="saveSettings" style="margin-top:10px">Save preferences</button>`,'span-6')}${panel('Your data',`<p class="muted small">Your information is stored in this browser on this device. Export a backup before clearing browser data or moving to another device.</p><div class="row"><button class="btn" id="exportData">Export backup</button><label class="btn">Import backup<input type="file" id="importData" accept="application/json" hidden></label><button class="btn danger" id="resetData">Reset all data</button></div>`,'span-12')}</div>`}
-function render(){document.documentElement.dataset.theme=data.theme||'light';document.documentElement.dataset.palette=data.palette||'slate';tabs();let c=document.querySelector('#content');c.innerHTML=page==='Home'?home():page==='Deadlines'?deadlines():page==='Work schedule'?schedule():page==='Journal'?journal():page==='Settings'?settings():goalsPage(page);if(page==='Settings'){document.querySelector('#palette').value=data.palette;document.querySelector('#mode').value=data.theme}}
+function settings(){const palettes=[
+['nocturne','Nocturne','#11151b','#718ba5','#a7bbd0'],['obsidian','Obsidian','#171717','#62676d','#b7bdc4'],
+['midnight-blue','Midnight Blue','#101c2c','#4777ad','#83addb'],['arctic','Arctic','#e8f0f5','#668ba4','#9bc2d8'],
+['graphite','Graphite','#24282d','#687582','#aebbc7'],['monochrome','Monochrome','#ffffff','#33383e','#d0d4d8'],
+['forest','Forest','#172820','#547b62','#9bc7aa'],['sage','Sage','#e7ece5','#7d9680','#b0c8b2'],
+['olive','Olive','#292b1d','#858653','#c3c58b'],['earth','Earth','#302820','#92745b','#c5a98b'],
+['sandstone','Sandstone','#f0e9df','#a88968','#d0b18c'],['terracotta','Terracotta','#35231f','#a76853','#d49b85'],
+['burgundy','Burgundy','#2b1821','#8a5267','#ce9caf'],['plum','Plum','#251b31','#79628e','#bba7d0'],
+['lavender','Lavender','#efebf5','#9586b4','#c0b2df'],['steel-blue','Steel Blue','#202a35','#5e819a','#9abbd0'],
+['cobalt','Cobalt','#15213d','#3e68b0','#8eaff0'],['copper','Copper','#29221d','#a47752','#d1a77e']];
+return `<div class="pagehead"><div><div class="eyebrow">Preferences</div><h1>Settings</h1><div class="section-note">Tune the appearance of every AIOLOS screen.</div></div></div><div class="grid">
+${panel('Appearance',`<div class="settings"><label>Display mode<select id="mode"><option value="light">Light</option><option value="dark">Dark</option></select></label></div><div class="small muted" style="margin-top:14px">COLOR PALETTE · 18 OPTIONS</div><div class="palette-grid">${palettes.map(p=>`<button type="button" class="palette-option" data-palette-choice="${p[0]}" aria-pressed="${data.palette===p[0]}"><span class="swatches"><i style="background:${p[2]}"></i><i style="background:${p[3]}"></i><i style="background:${p[4]}"></i></span><span class="palette-name">${p[1]}</span></button>`).join('')}</div>`,'span-12')}
+${panel('Daily verse and journal prompt',`<label class="small muted">Verse<textarea id="verseText">${esc(data.verse.text)}</textarea></label><label class="small muted">Reference<input id="verseRef" value="${esc(data.verse.ref)}" style="width:100%"></label><label class="small muted">Journal prompt<input id="journalPrompt" value="${esc(data.prompt)}" style="width:100%"></label><button class="btn" id="saveSettings" style="margin-top:10px">Save content settings</button>`,'span-6')}
+${panel('Your data',`<p class="muted small">Your information is stored in this browser on this device. Export a backup before clearing browser data or moving to another device.</p><div class="row"><button class="btn" id="exportData">Export backup</button><label class="btn">Import backup<input type="file" id="importData" accept="application/json" hidden></label><button class="btn danger" id="resetData">Reset all data</button></div>`,'span-6')}</div>`}
+function render(){document.documentElement.dataset.theme=data.theme||'light';document.documentElement.dataset.palette=data.palette||'slate';tabs();let c=document.querySelector('#content');c.innerHTML=page==='Home'?home():page==='Deadlines'?deadlines():page==='Work schedule'?schedule():page==='Journal'?journal():page==='Settings'?settings():goalsPage(page);if(page==='Settings'){document.querySelector('#mode').value=data.theme}}
 function addGoal(){let title=document.querySelector('#goalTitle').value.trim();if(!title)return;let a=data.goals[page]||(data.goals[page]=[]);a.push({id:id(),title,note:'',progress:0});save();render()}
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+if(b.dataset.paletteChoice){data.palette=b.dataset.paletteChoice;save();render();return}
 if(b.dataset.page){page=b.dataset.page;render();return}if(b.id==='settingsBtn'){page='Settings';render();return}if(b.id==='themeBtn'){data.theme=data.theme==='dark'?'light':'dark';save();render();return}
 if(b.dataset.go){page=b.dataset.go==='deadlines'?'Deadlines':b.dataset.go==='schedule'?'Work schedule':'Journal';render();return}
 if(b.id==='addGoal'){addGoal();return}if(b.dataset.editGoal){let g=(data.goals[page]||[]).find(x=>x.id==b.dataset.editGoal);let t=prompt('Goal title',g.title);if(t!==null){g.title=t.trim()||g.title;let n=prompt('Notes (optional)',g.note||'');if(n!==null)g.note=n;save();render()}return}
@@ -84,6 +201,7 @@ if(b.id==='exportData'){let blob=new Blob([JSON.stringify(data,null,2)],{type:'a
 if(b.id==='resetData'){if(confirm('Delete all AIOLOS data from this browser? This cannot be undone.')){data=seed();save();page='Home';render()}return}
 });
 document.addEventListener('change',e=>{let t=e.target;
+if(t.id==='mode'){data.theme=t.value;save();render()}
 if(t.dataset.habit){let h=data.habits.find(x=>x.id==t.dataset.habit);if(h)h.done=t.checked;save();render()}
 if(t.dataset.check){let a=data.checklists[t.dataset.section]||[],x=a.find(x=>x.id==t.dataset.check);if(x)x.done=t.checked;save();render()}
 if(t.dataset.progress){let g=(data.goals[page]||[]).find(x=>x.id==t.dataset.progress);if(g)g.progress=+t.value;save();render()}
