@@ -121,14 +121,59 @@ textarea{width:100%;min-height:76px;resize:vertical}
  .palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .fieldrow{flex-wrap:wrap}.fieldrow input{min-width:0}
 }
+
+/* AIOLOS v3 — Field Notes / Vertical Rail architecture */
+.shell{max-width:1440px;min-height:100vh;margin:0 auto;padding:0 30px 28px;display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-rows:78px 1fr auto;column-gap:30px}
+.top{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:184px 1fr auto;align-items:center;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.brand{font-size:21px;letter-spacing:.16em}.top-context{font-size:9px;letter-spacing:.2em;color:var(--muted)}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--good);margin-right:8px}
+.rail-wrap{grid-column:1;grid-row:2;position:sticky;top:0;height:calc(100vh - 105px);min-height:520px;border-right:1px solid var(--line);padding:27px 16px 20px 0;display:flex;flex-direction:column}
+.rail-label{font-size:9px;letter-spacing:.2em;font-weight:800;color:var(--muted);padding:0 9px 15px}
+.tabs{display:flex;flex-direction:column;gap:4px;overflow:visible;border:0;padding:0}
+.tab{display:flex;align-items:flex-start;gap:10px;text-align:left;white-space:normal;width:100%;padding:10px 9px;border-radius:8px;font-size:11px;line-height:1.25}
+.tab-index{font-size:9px;color:var(--muted);padding-top:1px}.tab-name{font-weight:550}
+.tab.active{background:var(--accent-soft);color:var(--accent-strong)}.tab.active .tab-index{color:var(--accent);font-weight:800}
+.rail-bottom{margin-top:auto;display:flex;align-items:center;gap:10px;padding:15px 9px 0;border-top:1px solid var(--line);font-size:8px;letter-spacing:.15em;line-height:1.5;color:var(--muted);font-weight:750}
+.rail-mark{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font-weight:800}
+#content{grid-column:2;grid-row:2;min-width:0;padding:25px 0 35px}.foot{grid-column:1/-1;grid-row:3;text-align:left;margin:0;padding:13px 0 0;border-top:1px solid var(--line);font-size:8px;letter-spacing:.17em}
+.home-head{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 0 29px;border-bottom:1px solid var(--line)}
+.home-date{font-size:12px;color:var(--muted);margin-top:12px}.home-head h1{font-size:clamp(44px,6vw,76px);letter-spacing:-.075em;line-height:.94;margin:14px 0 0;font-weight:760}
+.home-head h1 em{font-style:normal;color:var(--accent)}.home-sub{font-size:13px;color:var(--muted);max-width:340px;margin:17px 0 0}
+.day-stamp{width:84px;height:84px;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted)}
+.day-stamp strong{font-size:33px;line-height:1.1;color:var(--ink);letter-spacing:-.07em}.day-stamp span{font-size:8px;letter-spacing:.17em;font-weight:800}
+.home-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:38px;padding-top:28px}
+.context-column{border-left:1px solid var(--line);padding-left:27px;display:flex;flex-direction:column;gap:22px}
+.section-kicker,.module-label{font-size:9px;letter-spacing:.17em;font-weight:850;color:var(--muted)}
+.section-kicker{display:flex;align-items:center;gap:10px;margin:4px 0 13px}.section-kicker span{color:var(--accent)}
+.mission-block{padding:15px 0 21px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px}
+.mission-caption{font-size:9px;letter-spacing:.16em;color:var(--accent);font-weight:800;margin-bottom:8px}
+.mission-block .editable{font-size:20px;font-weight:600;line-height:1.4;min-height:55px}
+.priority-list{border-top:1px solid var(--line);margin-bottom:29px}.priority-line{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.priority-number{font-size:10px;color:var(--accent);font-weight:800}.priority-line input{border:0;border-radius:0;background:transparent;padding:4px 0;font-size:14px}
+.priority-line input:focus{outline:0;box-shadow:0 1px var(--accent)}
+.focus-lower{display:grid;grid-template-columns:1fr 1fr;gap:24px}.compact-list{border-top:1px solid var(--line)}
+.compact-list .scheduleline{font-size:11px;align-items:flex-start;padding:10px 0}.compact-list .scheduleline strong{font-size:10px;color:var(--accent);min-width:60px}
+.compact-list .scheduleline span{text-align:right;color:var(--muted)}
+.text-action{background:none;border:0;color:var(--accent);padding:7px 0;font-size:10px;font-weight:750}
+.verse-module{padding:18px;background:var(--accent-soft);position:relative}.verse-module .module-label{color:var(--accent-strong)}
+.verse-mark{font-family:Georgia,serif;font-size:46px;line-height:.9;color:var(--accent);margin-top:12px}
+.verse-module .quote{font-family:Georgia,serif;font-size:16px;font-weight:500;line-height:1.55}.verse-module .quote-ref{color:var(--accent-strong);font-weight:750;font-size:9px;letter-spacing:.13em}
+.habit-module,.snapshot-module,.journal-module{border-top:1px solid var(--line);padding-top:14px}
+.module-head{display:flex;align-items:center;justify-content:space-between}.module-head .stat{font-size:22px;color:var(--accent)}.module-head .stat small{font-size:11px;color:var(--muted)}
+.habit-module .progress{margin:11px 0}.habit-module .item{font-size:12px;padding:7px 0}
+.snapshot-module label{display:grid;gap:4px;margin-top:10px;font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.snapshot-module input{font-size:12px;letter-spacing:normal;font-weight:450;padding:8px 9px}.snapshot-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.journal-module p{font-family:Georgia,serif;font-size:14px;line-height:1.5;margin:9px 0 4px}
+@media(max-width:900px){.shell{padding:0 18px 24px;grid-template-columns:155px minmax(0,1fr);column-gap:20px}.top{grid-template-columns:155px 1fr auto}.home-layout{grid-template-columns:1fr;gap:27px}.context-column{border-left:0;border-top:1px solid var(--line);padding:23px 0 0;display:grid;grid-template-columns:1fr 1fr}.verse-module{grid-column:1/-1}}
+@media(max-width:620px){.shell{padding:0 12px 20px;grid-template-columns:67px minmax(0,1fr);column-gap:13px;grid-template-rows:65px 1fr auto}.top{grid-template-columns:67px 1fr auto}.brand{font-size:15px;letter-spacing:.1em}.brand small{font-size:6px;letter-spacing:.12em}.top-context{display:none}.tools{gap:4px}.iconbtn{padding:7px 9px;font-size:11px}.rail-wrap{height:calc(100vh - 85px);min-height:460px;padding:19px 7px 12px 0}.rail-label{font-size:7px;padding:0 2px 12px;letter-spacing:.1em}.tab{flex-direction:column;gap:3px;padding:9px 5px;font-size:8px;line-height:1.15;overflow-wrap:anywhere}.tab-index{font-size:7px}.rail-bottom{padding:10px 2px 0;gap:5px;font-size:6px}.rail-mark{width:21px;height:21px;font-size:10px}#content{padding:13px 0 25px}.home-head{padding:17px 0 21px}.home-head h1{font-size:43px}.home-sub{font-size:11px;max-width:220px}.day-stamp{width:57px;height:57px}.day-stamp strong{font-size:24px}.day-stamp span{font-size:6px}.home-layout{padding-top:20px;gap:23px}.focus-lower{grid-template-columns:1fr;gap:20px}.context-column{grid-template-columns:1fr;gap:17px}.verse-module{grid-column:auto}.section-kicker,.module-label{font-size:8px}.mission-block .editable{font-size:17px}.pagehead h1{font-size:27px}.foot{font-size:6px}}
+
 </style>
 </head>
 <body>
 <div class="shell" id="app">
-<header class="top"><div class="brand">AIOLOS<small>PERSONAL OPERATING SYSTEM</small></div><div class="tools"><button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode">◐</button><button class="iconbtn" id="settingsBtn">Settings</button></div></header>
-<nav class="tabs" id="tabs" aria-label="Main navigation"></nav>
-<main id="content"></main>
-<div class="foot">AIOLOS · Stored on this device · No account required</div>
+<header class="top"><div class="brand">AIOLOS<small>PERSONAL OPERATING SYSTEM</small></div><div class="top-context"><span class="live-dot"></span>PERSONAL WORKSPACE</div><div class="tools"><button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark mode">◐</button><button class="iconbtn" id="settingsBtn">Settings</button></div></header>
+<aside class="rail-wrap"><div class="rail-label">WORKSPACE</div><nav class="tabs" id="tabs" aria-label="Main navigation"></nav><div class="rail-bottom"><div class="rail-mark">A</div><span>LOCAL<br>MODE</span></div></aside>
+<main id="content"></main><div class="foot">AIOLOS / PRIVATE BY DESIGN / STORED ON THIS DEVICE</div>
 </div>
 <script>
 (()=>{
@@ -144,20 +189,23 @@ const save=()=>localStorage.setItem('aiolos-data',JSON.stringify(data));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=()=>Date.now()+Math.floor(Math.random()*1000);
 const el=(tag,attrs={},content='')=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${esc(v)}"`).join(' ')}>${content}</${tag}>`;
-function tabs(){document.querySelector('#tabs').innerHTML=sections.map(s=>`<button class="tab ${page===s?'active':''}" data-page="${esc(s)}">${esc(s)}</button>`).join('')}
+function tabs(){document.querySelector('#tabs').innerHTML=sections.map((s,i)=>`<button class="tab ${page===s?'active':''}" data-page="${esc(s)}"><span class="tab-index">${String(i).padStart(2,'0')}</span><span class="tab-name">${esc(s)}</span></button>`).join('')}
 function panel(title,body,span='span-6'){return `<section class="panel ${span}"><h2>${title}</h2>${body}</section>`}
-function home(){let habits=data.habits||[];let done=habits.filter(h=>h.done).length;let upcoming=(data.deadlines||[]).filter(d=>d.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
-return `<div class="pagehead"><div><div class="eyebrow">Command center</div><h1>Today, deliberately.</h1></div><div class="date">${dateLabel()}</div></div><div class="grid">
-${panel('Daily mission',`<textarea id="mission" class="editable" rows="2">${esc(data.mission)}</textarea>`,'span-7')}
-${panel('Daily priorities',`<div class="stack">${(data.priorities||[]).map((p,i)=>`<input data-priority="${i}" placeholder="Priority ${i+1}" value="${esc(p)}">`).join('')}</div>`,'span-5')}
-${panel('Work schedule',`${(data.schedule||[]).slice(0,4).map((s,i)=>`<div class="scheduleline"><strong>${esc(s.day)}</strong><span>${esc(s.time)} · ${esc(s.detail)}</span></div>`).join('')||'<div class="empty">No schedule added.</div>'}<div class="row" style="margin-top:10px"><button class="btn" data-go="schedule">Edit schedule</button></div>`,'span-6')}
-${panel('Upcoming deadlines',`${upcoming.map(d=>`<div class="scheduleline"><span>${esc(d.title)}</span><span class="muted">${esc(d.date)}</span></div>`).join('')||'<div class="empty">Nothing coming up. Add a deadline in any section.</div>'}<button class="btn" data-go="deadlines" style="margin-top:10px">View deadlines</button>`,'span-6')}
-${panel('Bible verse',`<div class="quote">${esc(data.verse.text)}</div><div class="quote-ref">${esc(data.verse.ref)}</div>`,'span-6')}
-${panel('Habit tracker',`<div class="row between"><span class="stat">${done}/${habits.length}</span><span class="statlabel">completed today</span></div><div class="progress"><span style="width:${habits.length?done/habits.length*100:0}%"></span></div>${habits.map(h=>`<label class="item ${h.done?'done':''}"><input type="checkbox" data-habit="${h.id}" ${h.done?'checked':''}><span class="grow">${esc(h.name)}</span><button class="mini" data-remove-habit="${h.id}" aria-label="Delete habit">×</button></label>`).join('')}<div class="fieldrow"><input id="newHabit" placeholder="New habit"><button class="btn" id="addHabit">Add</button></div>`,'span-6')}
-${panel('Fitness snapshot',`<div class="stack"><label class="small muted">Workout focus<input id="fitWorkout" value="${esc(data.fitness.workout)}" placeholder="e.g. Pull day"></label><label class="small muted">Protein target / progress<input id="fitProtein" value="${esc(data.fitness.protein)}" placeholder="e.g. 100g target"></label></div>`,'span-4')}
-${panel('Financial snapshot',`<div class="stack"><label class="small muted">Current focus<input id="finFocus" value="${esc(data.finance.focus)}" placeholder="e.g. Build emergency savings"></label><label class="small muted">Savings<input id="finSavings" value="${esc(data.finance.savings)}" placeholder="Amount or note"></label><label class="small muted">Debt focus<input id="finDebt" value="${esc(data.finance.debt)}" placeholder="Next payment or target"></label></div>`,'span-4')}
-${panel('Journal prompt',`<div>${esc(data.prompt)}</div><button class="btn" data-go="journal" style="margin-top:12px">Write entry</button>`,'span-4')}
-</div>`}
+function home(){
+let habits=data.habits||[],done=habits.filter(h=>h.done).length;
+let upcoming=(data.deadlines||[]).filter(d=>d.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,3);
+return `<div class="home-head"><div><div class="eyebrow">01 / Daily operating brief</div><div class="home-date">${dateLabel()}</div><h1>Make today<br><em>count.</em></h1><p class="home-sub">A clear view of what matters, what moves, and what comes next.</p></div><div class="day-stamp"><span>DAY</span><strong>${String(new Date().getDate()).padStart(2,'0')}</strong><span>${new Date().toLocaleDateString(undefined,{month:'short'}).toUpperCase()}</span></div></div>
+<div class="home-layout"><section class="focus-column">
+<div class="section-kicker"><span>01</span> PRIMARY INTENTION</div><div class="mission-block"><div class="mission-caption">TODAY'S MISSION</div><textarea id="mission" class="editable" rows="2">${esc(data.mission)}</textarea></div>
+<div class="section-kicker"><span>02</span> PRIORITY QUEUE</div><div class="priority-list">${(data.priorities||[]).map((p,i)=>`<div class="priority-line"><span class="priority-number">${String(i+1).padStart(2,'0')}</span><input data-priority="${i}" placeholder="Define priority ${i+1}" value="${esc(p)}"></div>`).join('')}</div>
+<div class="focus-lower"><div><div class="section-kicker"><span>03</span> DAILY RHYTHM</div><div class="compact-list">${(data.schedule||[]).slice(0,4).map(s=>`<div class="scheduleline"><strong>${esc(s.day)}</strong><span>${esc(s.time)} · ${esc(s.detail)}</span></div>`).join('')||'<div class="empty">No schedule added.</div>'}</div><button class="text-action" data-go="schedule">Edit weekly schedule ↗</button></div>
+<div><div class="section-kicker"><span>04</span> UPCOMING</div><div class="compact-list">${upcoming.map(d=>`<div class="scheduleline"><strong>${esc(d.date)}</strong><span>${esc(d.title)}</span></div>`).join('')||'<div class="empty">No upcoming deadlines.</div>'}</div><button class="text-action" data-go="deadlines">Open deadlines ↗</button></div></div></section>
+<aside class="context-column"><section class="verse-module"><div class="module-label">DAILY READING / SCRIPTURE</div><div class="verse-mark">“</div><div class="quote">${esc(data.verse.text)}</div><div class="quote-ref">${esc(data.verse.ref)}</div></section>
+<section class="habit-module"><div class="module-head"><div class="module-label">HABIT CONSISTENCY</div><span class="stat">${done}<small>/${habits.length}</small></span></div><div class="progress"><span style="width:${habits.length?done/habits.length*100:0}%"></span></div>${habits.map(h=>`<label class="item ${h.done?'done':''}"><input type="checkbox" data-habit="${h.id}" ${h.done?'checked':''}><span class="grow">${esc(h.name)}</span><button class="mini" data-remove-habit="${h.id}" aria-label="Delete habit">×</button></label>`).join('')}<div class="fieldrow"><input id="newHabit" placeholder="Add a habit"><button class="btn" id="addHabit">+</button></div></section>
+<section class="snapshot-module"><div class="module-label">FITNESS / NUTRITION</div><label>WORKOUT FOCUS<input id="fitWorkout" value="${esc(data.fitness.workout)}" placeholder="Today's training"></label><label>PROTEIN<input id="fitProtein" value="${esc(data.fitness.protein)}" placeholder="Daily target / progress"></label></section>
+<section class="snapshot-module"><div class="module-label">FINANCIAL POSITION</div><label>PRIMARY FOCUS<input id="finFocus" value="${esc(data.finance.focus)}" placeholder="Current money priority"></label><div class="snapshot-pair"><label>SAVINGS<input id="finSavings" value="${esc(data.finance.savings)}" placeholder="Amount"></label><label>DEBT FOCUS<input id="finDebt" value="${esc(data.finance.debt)}" placeholder="Next target"></label></div></section>
+<section class="journal-module"><div class="module-label">REFLECTION PROMPT</div><p>${esc(data.prompt)}</p><button class="text-action" data-go="journal">Open journal ↗</button></section></aside></div>`;
+}
 function goalsPage(s){let arr=data.goals[s]||[];return `<div class="pagehead"><div><div class="eyebrow">Life area</div><h1>${esc(s)}</h1><div class="section-note">Keep this area focused. Add goals, track progress, and maintain a short checklist.</div></div></div><div class="grid">${panel('Goals',`${arr.map(g=>`<div class="goal"><div class="row between"><span class="goal-title">${esc(g.title)}</span><span class="goal-actions"><button class="mini" data-edit-goal="${g.id}">Edit</button><button class="mini" data-delete-goal="${g.id}">Delete</button></span></div><div class="goal-meta"><span>${esc(g.note||'')}</span><span>${g.progress}%</span></div><div class="progress"><span style="width:${g.progress}%"></span></div><input aria-label="Goal progress" type="range" min="0" max="100" value="${g.progress}" data-progress="${g.id}" style="width:100%;padding:0;border:0"></div>`).join('')||'<div class="empty">No goals here yet.</div>'}<div class="fieldrow"><input id="goalTitle" placeholder="Add a goal"><button class="btn primary" id="addGoal">Add goal</button></div>`,'span-7')}${panel('Section checklist',checklistMarkup(s),'span-5')}</div>`}
 function checklistMarkup(s){let list=data.checklists[s]||[];return `${list.map(x=>`<label class="item ${x.done?'done':''}"><input type="checkbox" data-check="${x.id}" data-section="${esc(s)}" ${x.done?'checked':''}><span class="grow">${esc(x.text)}</span><button class="mini" data-del-check="${x.id}" data-section="${esc(s)}">×</button></label>`).join('')||'<div class="empty">No checklist items.</div>'}<div class="fieldrow"><input id="checkText" placeholder="Add checklist item"><button class="btn" id="addCheck">Add</button></div>`}
 function deadlines(){return `<div class="pagehead"><div><div class="eyebrow">Planning</div><h1>Deadlines</h1></div></div><div class="grid">${panel('Upcoming and past',`${(data.deadlines||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)).map(d=>`<div class="item"><span class="grow"><strong>${esc(d.title)}</strong><span class="muted small"> · ${esc(d.date)}</span></span><button class="mini" data-del-deadline="${d.id}">Delete</button></div>`).join('')||'<div class="empty">No deadlines added.</div>'}<div class="fieldrow"><input id="deadlineTitle" placeholder="Deadline"><input id="deadlineDate" type="date"><button class="btn primary" id="addDeadline">Add</button></div>`,'span-8')}</div>`}
