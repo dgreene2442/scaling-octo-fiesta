@@ -1,4 +1,4 @@
-const CACHE = 'aiolos-shell-v4';
+const CACHE = 'aiolos-shell-v5';
 const ASSETS = [
   './',
   './index.html',
