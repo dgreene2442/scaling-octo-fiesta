@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "AIOLOS \u2014 Personal Operating System",
+  "name": "AIOLOS — Personal Operating System",
   "short_name": "AIOLOS",
-  "description": "A lightweight personal dashboard that stores data on this device.",
+  "description": "A lightweight personal dashboard.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,13 +11,13 @@
   "theme_color": "#11151b",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
